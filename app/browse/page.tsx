@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MOCK_ANIME } from "@/lib/mock-data";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 export default function BrowsePage() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+      <ThemeToggle />
       <header className="border-b border-line bg-[var(--surface)]/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="mx-auto max-w-[1440px] px-4 py-3 sm:px-6 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">

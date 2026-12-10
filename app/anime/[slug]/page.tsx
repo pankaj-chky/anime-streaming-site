@@ -112,26 +112,11 @@ export default function AnimeDetailPage({
           {/* Right column - Episodes + Similar */}
           <div className="lg:col-span-5 space-y-4">
             {/* Episodes */}
-            <div>
-              <p className="text-xs font-medium uppercase tracking-wider text-muted">Episodes ({anime.episodeCount})</p>
-              <div className="overflow-x-auto">
-                <div className="min-w-full divide-y divide-line">
-                  {[...Array(Math.min(anime.episodeCount, 10))].map((_, i) => {
-                    const number = i + 1;
-                    return (
-                      <div
-                        key={`ep-${number}`}
-                        className="flex items-center rounded-md border px-3 py-1.5 text-sm font-medium text-[var(--ink)]"
-                      >
-                        <span className="w-8 text-center">{number}</span>
-                        <span className="flex-1 truncate">Episode {number}</span>
-                        <span className="w-20 text-right text-xs text-[var(--primary)]">24 min</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
+            <EpisodeStrip
+              total={anime.episodeCount}
+              watched={anime.watchedEpisodes ?? 0}
+              newCount={anime.newEpisodes ?? 0}
+            />
 
             {/* Similar anime */}
             {similar.length > 0 && (
