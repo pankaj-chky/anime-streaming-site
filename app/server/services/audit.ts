@@ -1,0 +1,1 @@
+export async function writeAuditLog(_input?: any) { return; }

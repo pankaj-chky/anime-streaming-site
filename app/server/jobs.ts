@@ -1,0 +1,1 @@
+export async function runJob(_job: string, _input?: any) { return { ok: true, summary: "stub" }; }
