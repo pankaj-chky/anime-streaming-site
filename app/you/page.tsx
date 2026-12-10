@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getSiteName } from "@/lib/config";
 export const metadata: Metadata = {
-  title: { default: "You", template: "%s · Chaloanime" },
+  title: { default: "You", template: "%s · Anime Voyage" },
 };
 export default function YouPage() {
   return (
@@ -10,7 +10,7 @@ export default function YouPage() {
       <header className="border-b border-line bg-[var(--color-ink)]/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="text-lg font-extrabold tracking-tight">Chaloanime</span>
+            <span className="text-lg font-extrabold tracking-tight">Anime Voyage</span>
           </Link>
         </div>
       </header>

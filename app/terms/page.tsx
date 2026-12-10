@@ -4,7 +4,7 @@ import { LegalShell } from "@/components/LegalShell";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: { default: "Terms of Service", template: "%s · Chaloanime" },
+  title: { default: "Terms of Service", template: "%s · Anime Voyage" },
 };
 
 export default function TermsPage() {
@@ -19,7 +19,7 @@ export default function TermsPage() {
         <li>All content and anime titles are fictional and for demonstration purposes only.</li>
         <li>Unauthorized distribution or reproduction of content is prohibited.</li>
       </ol>
-      <p>Chaloanime is a fictional anime streaming demo platform. All titles, data, and streams are synthetic.</p>
+      <p>Anime Voyage is a fictional anime streaming demo platform. All titles, data, and streams are synthetic.</p>
       <div className="mt-6">
         <Link href="/about" className="btn-ghost text-sm">
           Back to About

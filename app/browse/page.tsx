@@ -5,7 +5,7 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: { default: "Browse · Chaloanime", template: "%s · Chaloanime" },
+  title: { default: "Browse · Anime Voyage", template: "%s · Anime Voyage" },
 };
 
 export default function BrowsePage() {

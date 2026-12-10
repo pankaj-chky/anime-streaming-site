@@ -24,7 +24,7 @@ export function LanguageToggle() {
   const [systemLanguage, setSystemLanguage] = useState<string>("");
 
   useEffect(() => {
-    const checkStored = localStorage.getItem("chaloanime-language");
+    const checkStored = localStorage.getItem("animevoyage-language");
     if (checkStored) {
       setCurrentLanguage(checkStored as "en" | "ja" | "hi" | "ta" | "te");
     } else {
@@ -41,13 +41,13 @@ export function LanguageToggle() {
         : "en";
       setSystemLanguage(detected);
       setCurrentLanguage(detected);
-      localStorage.setItem("chaloanime-language", detected);
+      localStorage.setItem("animevoyage-language", detected);
     }
   }, []);
 
   const switchLanguage = (lang: "en" | "ja" | "hi" | "ta" | "te") => {
     setCurrentLanguage(lang);
-    localStorage.setItem("chaloanime-language", lang);
+    localStorage.setItem("animevoyage-language", lang);
     document.documentElement.lang = lang;
     document.body.lang = lang;
   };

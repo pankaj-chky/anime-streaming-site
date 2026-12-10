@@ -140,11 +140,37 @@ body::before {
   overflow: hidden;
 }
 
+/* Header: Sand bg with extreme grain */
+.header-grain {
+  position: relative;
+  z-index: 1;
+  background-color: var(--text-sand);
+}
+.header-grain::before {
+  content: "";
+  position: absolute;
+  inset: -50% -50% -50% -50%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.42;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='headerNoise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23headerNoise)'/%3E%3C/svg%3E");
+}
+.header-grain > * {
+  position: relative;
+  z-index: 1;
+}
+
+body {
+  padding-top: 4.5rem;
+}
+
 @media (max-width: 1023px) {
   .bottom-nav-mobile {
-    display: none !important;
+    display: block !important;
   }
   body {
-    padding-bottom: 0;
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
   }
 }

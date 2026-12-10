@@ -18,7 +18,7 @@ export function ThemeToggle() {
       root.classList.add("light");
       root.classList.remove("dark");
     }
-    localStorage.setItem("chaloanime-theme", isDark ? "dark" : "light");
+    localStorage.setItem("animevoyage-theme", isDark ? "dark" : "light");
   }, [isDark]);
 
   const toggleTheme = () => {

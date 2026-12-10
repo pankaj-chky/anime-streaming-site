@@ -7,7 +7,7 @@ import { EpisodeStrip } from "@/components/EpisodeStrip";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: { default: "Anime Detail · Chaloanime", template: "%s · Chaloanime" },
+  title: { default: "Anime Detail · Anime Voyage", template: "%s · Anime Voyage" },
 };
 
 export default function AnimeDetailPage({
@@ -61,20 +61,21 @@ export default function AnimeDetailPage({
           {/* Left column - Anime info */}
           <div className="lg:col-span-7 space-y-4">
             {/* Banner */}
-            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--color-surface-2)] to-[var(--color-surface-3)]">
+            <div className="relative border border-border hairline overflow-hidden">
               <img
                 src={anime.gradient}
                 alt={anime.titleEnglish}
                 className="h-[400px] w-full object-cover"
-                style={{ background: anime.gradient }}
+                style={{ background: "#262623" }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface-2)] via-[var(--color-surface-2)] to-transparent opacity-80"></div>
-              <div className="relative z-10 flex flex-col items-start pt-4">
-                <span className="text-xs font-medium uppercase tracking-wider text-muted">{anime.season} {anime.seasonYear}</span>
-                <h1 className="mt-1 max-w-xl text-3xl font-black leading-tight tracking-tight text-[var(--color-parchment)]">
+              <div className="relative z-10 flex flex-col items-start p-4 sm:p-6">
+                <span className="text-xs font-medium uppercase tracking-wider text-sand-muted">
+                  {anime.season} {anime.seasonYear}
+                </span>
+                <h1 className="mt-1 max-w-xl text-3xl sm:text-4xl font-black leading-tight tracking-tight text-sand">
                   {anime.titleEnglish}
                 </h1>
-                <p className="mt-0.5 text-base font-semibold text-muted">
+                <p className="mt-0.5 text-base sm:text-lg font-semibold text-sand-muted">
                   {anime.titleRomaji} · {anime.ageRating}
                 </p>
               </div>
@@ -102,7 +103,7 @@ export default function AnimeDetailPage({
             <div>
               <Link
                 href={`/anime/${anime.slug}/episodes`}
-                className="mt-4 inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-medium text-[var(--color-coral)] bg-[var(--color-coral)]/10 hover:bg-[var(--color-coral)]/20 transition-colors"
+                className="mt-4 inline-flex items-center border border-border px-3 py-1.5 text-xs font-medium text-[var(--color-parchment)] bg-transparent hover:bg-[var(--color-border)] transition-colors"
               >
                 <Play className="h-4 w-4 fill-current mr-1.5" aria-hidden="true" />
                 Watch episodes
@@ -127,13 +128,12 @@ export default function AnimeDetailPage({
                   {similar.map((a) => (
                     <article
                       key={a.id}
-                      className="rounded-xl overflow-hidden bg-[var(--color-surface-2)] border border-border/30 transition-transform hover:-translate-y-1"
+                      className="overflow-hidden bg-[var(--color-surface-2)] border border-border/30 transition-transform hover:-translate-y-1"
                     >
                       <img
                         src={a.gradient}
                         alt={a.titleEnglish}
                         className="h-20 w-full object-cover"
-                        style={{ background: a.gradient }}
                       />
                       <div className="p-2">
                         <p className="text-xs font-medium text-muted uppercase tracking-wider">{a.season} {a.seasonYear}</p>
@@ -154,9 +154,9 @@ export default function AnimeDetailPage({
           <div className="flex flex-col sm:flex-row justify-between text-xs text-muted">
             <div>{getSiteName()}</div>
             <div>
-              <a href="/about" className="hover:text-coral">About</a>
+              <a href="/about" className="hover:text-[var(--color-border)]">About</a>
               <span className="mx-2">|</span>
-              <a href="/browse" className="hover:text-coral">Browse</a>
+              <a href="/browse" className="hover:text-[var(--color-border)]">Browse</a>
             </div>
           </div>
         </div>

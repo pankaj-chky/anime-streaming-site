@@ -5,38 +5,36 @@ import { Badge } from "@/components/ui/primitives";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
-  title: "Anime Newsroom",
+  title: { default: "Newsroom · Anime Voyage", template: "%s · Anime Voyage" },
+  description: "Latest anime industry news, simulcast announcements, and editorials.",
 };
 
 export default function NewsroomPage() {
   return (
-    <div className="bg-[var(--color-ink)] text-[var(--color-parchment)] min-h-screen">
-      <div className="mx-auto max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
-        <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
-          <div>
-            <p className="text-[var(--color-coral)] font-semibold uppercase tracking-wider text-sm">Anime Newsroom</p>
-            <h1 className="mt-1 text-3xl font-extrabold text-[var(--color-parchment)] lg:text-4xl">Latest News</h1>
-          </div>
-          <Link href="/requests" className="px-4 py-2 bg-[var(--color-coral)] text-ink font-medium rounded-md hover:bg-[var(--color-magenta)] hover:text-[var(--color-ink)] transition-all">
-            Request an Anime
-          </Link>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-[1440px] px-4 py-8 sm:px-6 lg:px-8">
+    <div className="bg-charcoal min-h-screen text-sand p-4 sm:p-6">
+      <nav className="flex items-center gap-4 text-sand-muted mb-8">
+        <Link href="/" className="hover:text-sand transition-colors">Home</Link>
+        <span>/</span>
+        <span>Newsroom</span>
+      </nav>
+      <h1 className="text-3xl font-extrabold tracking-tight mb-6 text-sand">Latest News</h1>
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {MOCK_NEWS.map((article) => (
-            <article key={article.id} className="bg-[var(--color-surface-2)] border border-border rounded-xl p-5 hover:border-[var(--color-magenta)] hover:bg-[var(--color-surface-3)] transition-all group">
-              <div className="h-32 overflow-hidden rounded-lg mb-4 group-hover:scale-105 transition-transform duration-300">
+            <article
+              key={article.id}
+              className="bg-[var(--color-surface-2)] border border-border p-4 hover:border-[var(--border-sand)] hover:bg-[var(--color-surface-charcoal)] transition-colors"
+            >
+              <div className="h-32 mb-4">
                 <img src={article.cover} alt={article.title} className="w-full h-full object-cover" />
               </div>
               <div className="flex items-start justify-between gap-3 mb-2">
                 <Badge variant="secondary">{article.category}</Badge>
-                <time className="text-xs text-muted">{article.date}</time>
+                <time className="text-xs text-[var(--text-sand-muted)]">{article.date}</time>
               </div>
-              <h3 className="text-lg font-bold text-[var(--color-parchment)] mb-2 group-hover:text-[var(--color-coral)] transition-colors">{article.title}</h3>
-              <p className="text-muted text-sm leading-relaxed line-clamp-3">{article.excerpt}</p>
-              <a href={`/news/${article.slug}`} className="mt-3 inline-flex items-center text-sm font-medium text-[var(--color-coral)] hover:text-[var(--color-magenta)]">
+              <h3 className="text-lg font-bold text-sand mb-2 hover:text-[var(--text-sand)] transition-colors">{article.title}</h3>
+              <p className="text-[var(--text-sand-muted)] text-sm leading-relaxed line-clamp-3">{article.excerpt}</p>
+              <a href={`/news/${article.slug}`} className="mt-3 inline-flex items-center text-sm font-bold text-[var(--accent-matte-pop)] hover:text-[var(--accent-matte-hover)]">
                 Read more →
               </a>
             </article>
