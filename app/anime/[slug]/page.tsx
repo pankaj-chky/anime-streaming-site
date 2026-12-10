@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Play, Star } from "lucide-react";
 import Link from "next/link";
 import { MOCK_ANIME } from "@/lib/mock-data";
+import { EpisodeStrip } from "@/components/EpisodeStrip";
 import { getSiteName } from "@/lib/config";
 
 export const metadata: Metadata = {
@@ -30,22 +31,22 @@ export default function AnimeDetailPage({
     }));
 
   return (
-    <div className="min-h-screen bg-[var(--bg)] text-[var(--ink)]">
+    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-parchment)]">
       {/* Header */}
-      <header className="border-b border-line bg-[var(--surface)]/80 backdrop-blur-xl sticky top-0 z-40">
+      <header className="border-b border-border bg-[var(--color-surface-2)]/80 backdrop-blur-xl sticky top-0 z-40">
         <div className="mx-auto max-w-[1440px] px-4 py-3 sm:px-6 flex items-center justify-between">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#ff5c8a] to-[#8a5cff] text-white shadow-lg shadow-[#ff5c8a]/30">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--color-coral)] to-[var(--color-magenta)] text-ink shadow-lg shadow-[var(--color-coral)]/30">
               <Play className="h-4 w-4 fill-current" aria-hidden="true" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">{getSiteName()}</span>
           </Link>
           <nav className="hidden items-center gap-1 md:flex">
-            <Link href="/" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink">Home</Link>
-            <Link href="/browse" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink">Browse</Link>
-            <Link href="/schedule" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink">Schedule</Link>
-            <Link href="/news" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink">News</Link>
-            <Link href="/requests" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-ink">Requests</Link>
+            <Link href="/" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-coral">Home</Link>
+            <Link href="/browse" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-coral">Browse</Link>
+            <Link href="/schedule" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-coral">Schedule</Link>
+            <Link href="/news" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-coral">News</Link>
+            <Link href="/requests" className="rounded-lg px-3 py-2 text-sm font-semibold text-muted transition-colors hover:text-coral">Requests</Link>
           </nav>
           <div className="flex items-center gap-2">
             <Link href="/sign-in" className="btn-primary text-xs">Sign in</Link>
@@ -60,17 +61,17 @@ export default function AnimeDetailPage({
           {/* Left column - Anime info */}
           <div className="lg:col-span-7 space-y-4">
             {/* Banner */}
-            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--surface)] to-[#14173A]">
+            <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[var(--color-surface-2)] to-[var(--color-surface-3)]">
               <img
                 src={anime.gradient}
                 alt={anime.titleEnglish}
                 className="h-[400px] w-full object-cover"
                 style={{ background: anime.gradient }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--surface)] via-[var(--surface)] to-transparent opacity-80"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-surface-2)] via-[var(--color-surface-2)] to-transparent opacity-80"></div>
               <div className="relative z-10 flex flex-col items-start pt-4">
                 <span className="text-xs font-medium uppercase tracking-wider text-muted">{anime.season} {anime.seasonYear}</span>
-                <h1 className="mt-1 max-w-xl text-3xl font-black leading-tight tracking-tight text-[var(--ink)]">
+                <h1 className="mt-1 max-w-xl text-3xl font-black leading-tight tracking-tight text-[var(--color-parchment)]">
                   {anime.titleEnglish}
                 </h1>
                 <p className="mt-0.5 text-base font-semibold text-muted">
@@ -83,25 +84,25 @@ export default function AnimeDetailPage({
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-muted">Episodes</p>
-                <p className="mt-1 text-xl font-bold text-[var(--ink)]">{anime.episodeCount}</p>
+                <p className="mt-1 text-xl font-bold text-[var(--color-parchment)]">{anime.episodeCount}</p>
               </div>
               <div>
                 <p className="text-xs font-medium uppercase tracking-wider text-muted">Duration</p>
-                <p className="mt-1 text-xl font-bold text-[var(--ink)]">{anime.episodeCount * anime.episodeDurationMins} min</p>
+                <p className="mt-1 text-xl font-bold text-[var(--color-parchment)]">{anime.episodeCount * anime.episodeDurationMins} min</p>
               </div>
             </div>
 
             {/* Synopsis */}
             <div>
               <p className="text-xs font-medium uppercase tracking-wider text-muted">Synopsis</p>
-              <p className="mt-1 text-lg leading-relaxed text-[var(--ink)] line-clamp-4">{anime.synopsis}</p>
+              <p className="mt-1 text-lg leading-relaxed text-[var(--color-parchment)] line-clamp-4">{anime.synopsis}</p>
             </div>
 
             {/* Episodes link */}
             <div>
               <Link
                 href={`/anime/${anime.slug}/episodes`}
-                className="mt-4 inline-flex items-center rounded-md border px-3 py-1.5 text-sm font-medium text-[var(--primary)] bg-[var(--primary)]/10 hover:bg-[var(--primary)] transition-colors"
+                className="mt-4 inline-flex items-center rounded-md border border-border px-3 py-1.5 text-sm font-medium text-[var(--color-coral)] bg-[var(--color-coral)]/10 hover:bg-[var(--color-coral)]/20 transition-colors"
               >
                 <Play className="h-4 w-4 fill-current mr-1.5" aria-hidden="true" />
                 Watch episodes
@@ -126,7 +127,7 @@ export default function AnimeDetailPage({
                   {similar.map((a) => (
                     <article
                       key={a.id}
-                      className="rounded-xl overflow-hidden bg-[var(--surface)] transition-transform hover:-translate-y-1"
+                      className="rounded-xl overflow-hidden bg-[var(--color-surface-2)] border border-border/30 transition-transform hover:-translate-y-1"
                     >
                       <img
                         src={a.gradient}
@@ -136,7 +137,7 @@ export default function AnimeDetailPage({
                       />
                       <div className="p-2">
                         <p className="text-xs font-medium text-muted uppercase tracking-wider">{a.season} {a.seasonYear}</p>
-                        <h3 className="mt-0.5 text-sm font-bold leading-snug text-ink">{a.titleEnglish}</h3>
+                        <h3 className="mt-0.5 text-sm font-bold leading-snug text-[var(--color-parchment)]">{a.titleEnglish}</h3>
                       </div>
                     </article>
                   ))}
@@ -148,14 +149,14 @@ export default function AnimeDetailPage({
       </main>
 
       {/* Footer */}
-      <footer className="mt-16 border-t border-line">
+      <footer className="mt-16 border-t border-border">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6">
           <div className="flex flex-col sm:flex-row justify-between text-xs text-muted">
             <div>{getSiteName()}</div>
             <div>
-              <a href="/about" className="hover:text-ink">About</a>
+              <a href="/about" className="hover:text-coral">About</a>
               <span className="mx-2">|</span>
-              <a href="/browse" className="hover:text-ink">Browse</a>
+              <a href="/browse" className="hover:text-coral">Browse</a>
             </div>
           </div>
         </div>

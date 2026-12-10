@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Moon, Sun, Flag } from "lucide-react";
+import { Flag } from "lucide-react";
 
 interface LanguageContextType {
   currentLanguage: "en" | "ja" | "hi" | "ta" | "te";
@@ -62,8 +62,8 @@ export function LanguageToggle() {
           onClick={() => switchLanguage(lang.code)}
           className={`rounded-full px-2.5 py-1.5 text-xs font-medium ${
             currentLanguage === lang.code
-              ? "bg-gradient-to-br from-[var(--accent)] to-[var(--accent-2)] text-white"
-              : "bg-none text-muted hover:text-ink transition-colors"
+              ? "bg-coral text-ink font-bold"
+              : "bg-surface-3 text-muted hover:bg-coral hover:text-ink transition-colors"
           }`}
           aria-label={lang.native}
         >

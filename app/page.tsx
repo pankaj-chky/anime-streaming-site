@@ -4,83 +4,76 @@ import { MOCK_ANIME, MOCK_NEWS } from "@/lib/mock-data";
 import { AnimeCard } from "@/components/AnimeCard";
 
 export default function HomePage() {
-  const featured = MOCK_ANIME.slice(0, 3);
-  const hero = MOCK_ANIME[0];
-  const trending = MOCK_ANIME.slice(0, 8);
-  const news = MOCK_NEWS.filter((n) => n.status === "PUBLISHED").slice(0, 3);
+  const featured = MOCK_ANIME.filter((a) => a.featured);
+  const trending = MOCK_ANIME.filter((a) => a.trending);
+  const news = MOCK_NEWS.slice(0, 3);
 
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{ background: hero.gradient, opacity: 0.35 }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#0c0f17]" />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:py-24">
-          <span className="chip">{hero.season} {hero.seasonYear}</span>
-          <h1 className="mt-4 max-w-2xl text-4xl font-black leading-tight tracking-tight sm:text-5xl">
-            {hero.titleEnglish}
-          </h1>
-          <p className="mt-2 text-sm font-semibold text-muted">
-            {hero.titleRomaji} · {hero.genres.join(" / ")}
-          </p>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted">{hero.synopsis}</p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/anime/${hero.slug}`} className="btn-primary">
-              <Play className="h-4 w-4 fill-current" aria-hidden="true" />
-              Watch now
-            </Link>
-            <Link href="/browse" className="btn-ghost">
-              Browse catalogue
-            </Link>
-          </div>
+    <div className="relative z-0">
+      {/* Hero — edge-to-edge, no dark box */}
+      <section className="relative px-6 sm:px-8 py-24 sm:py-32 border-b border-[var(--border-sand)]">
+        <div className="inline-flex items-center gap-2 px-3 py-1 border border-[var(--border-sand)] text-[var(--text-sand)] text-[10px] uppercase tracking-widest font-bold mb-6">
+          WINTER 2026
+        </div>
+        <h1 className="text-[3rem] sm:text-[5rem] font-extrabold leading-none text-[var(--text-sand)] tracking-tighter mb-6">
+          Stellar Nova
+        </h1>
+        <p className="text-lg sm:text-xl text-[var(--text-sand-muted)] max-w-md mb-8">
+          In a world where the stars are dying one by one, a young astrologer discovers she can reignite them by reliving her past lives. A sweeping cosmic adventure about memory, loss, and light.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/anime/stellar-nova" className="px-6 py-3 text-[var(--bg-charcoal)] font-bold text-sm uppercase tracking-wider border border-[var(--accent-matte-pop)] bg-[var(--accent-matte-pop)] hover:bg-[var(--accent-matte-hover)]">
+            Watch now
+          </Link>
+          <Link href="/browse" className="px-6 py-3 text-[var(--text-sand)] font-bold text-sm uppercase tracking-wider border border-[var(--text-sand)] bg-transparent hover:bg-[var(--text-sand)] hover:text-[var(--bg-charcoal)]">
+            Browse catalogue
+          </Link>
         </div>
       </section>
 
-      {/* Featured row */}
-      <section className="mx-auto max-w-[1440px] px-4 sm:px-6">
-        <div className="flex items-center justify-between">
-          <h2 className="text-xl font-extrabold">Featured this week</h2>
-          <Link href="/browse" className="flex items-center gap-1 text-xs font-semibold text-muted hover:text-ink">
-            View all <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
+      {/* Featured grid */}
+      <section className="px-6 sm:px-8 py-16 border-b border-[var(--border-sand)]">
+        <h2 className="text-sm sm:text-base font-extrabold text-[var(--text-sand)] uppercase tracking-wider mb-6">
+          Featured this week
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {featured.map((a) => (
-            <AnimeCard key={a.id} anime={a} />
+            <AnimeCard key={a.id} anime={a} large={false} />
           ))}
         </div>
       </section>
 
       {/* Trending */}
-      <section className="mx-auto mt-12 max-w-[1440px] px-4 sm:px-6">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold">
-          <Flame className="h-5 w-5 text-[#ff5c8a]" aria-hidden="true" />
-          Trending now
-        </h2>
-        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
+      <section className="px-6 sm:px-8 py-16 border-b border-[var(--border-sand)]">
+        <div className="flex items-center gap-2 mb-6">
+          <Flame className="h-4 w-4 text-[var(--accent-matte-pop)]" aria-hidden="true" />
+          <h2 className="text-sm sm:text-base font-extrabold text-[var(--text-sand)] uppercase tracking-wider">
+            Trending now
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
           {trending.map((a) => (
-            <AnimeCard key={a.id} anime={a} />
+            <AnimeCard key={a.id} anime={a} large={false} />
           ))}
         </div>
       </section>
 
-      {/* News */}
-      <section className="mx-auto mt-12 max-w-[1440px] px-4 sm:px-6">
-        <h2 className="flex items-center gap-2 text-xl font-extrabold">
-          <Newspaper className="h-5 w-5 text-[#8a5cff]" aria-hidden="true" />
-          Newsroom
+      {/* Newsroom */}
+      <section className="px-6 sm:px-8 py-16">
+        <h2 className="text-sm sm:text-base font-extrabold text-[var(--text-sand)] uppercase tracking-wider mb-6">
+          Anime Newsroom
         </h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           {news.map((n) => (
-            <Link key={n.id} href="/news" className="card p-5 transition-transform hover:-translate-y-1">
-              <span className="text-2xl" aria-hidden="true">{n.emoji}</span>
-              <p className="mt-2 text-xs font-semibold uppercase tracking-wide text-[#8a5cff]">{n.category}</p>
-              <h3 className="mt-1 text-sm font-bold leading-snug text-ink">{n.title}</h3>
-              <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted">{n.excerpt}</p>
-            </Link>
+            <article key={n.slug} className="border border-[var(--border-sand)] p-4">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-sand)] block mb-3">{n.category}</span>
+              <h3 className="text-lg font-bold text-[var(--text-sand)] mb-2">{n.title}</h3>
+              <p className="text-sm text-[var(--text-sand-muted)] mb-4">{n.excerpt}</p>
+              <Link href={`/news/${n.slug}`} className="text-xs font-bold uppercase tracking-wider text-[var(--accent-matte-pop)] hover:underline">
+                Read story
+                <ArrowRight className="ml-1 h-3 w-3 inline" aria-hidden="true" />
+              </Link>
+            </article>
           ))}
         </div>
       </section>

@@ -1,13 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { LuEye } from "lucide-react";
-
-interface EpisodeInfo {
-  total: number;
-  watched: number;
-  new: number;
-}
+import { useState } from "react";
 
 export function EpisodeStrip({ total, watched, newCount }: {
   total: number;
@@ -26,16 +19,11 @@ export function EpisodeStrip({ total, watched, newCount }: {
       {episodeNumbers.map((num) => {
         const isWatched = num <= watched;
         const isNew = num > total - newCount;
-        const index = num - 1;
 
         return (
           <button
             key={num}
-            className={`flex-1 rounded-tl-[calc(var(--radius)-2px)] rounded-bl-[calc(var(--radius)-2px)] ${hovered === num ? "bg-accent-text" : isWatched ? "bg-good" : isNew ? "bg-warn" : "bg-muted"} text-xs font-medium text-[var(--ink)] ${
-              hovered === num ? "text-white" : ""
-            } transition-colors duration-150 ${
-              isWatched ? "opacity-100" : ""
-            } ${isNew ? "shadow-glow" : ""}`}
+            className={`flex-1 h-8 rounded-lg transition-colors duration-150 ${isWatched ? "bg-coral text-ink font-bold" : isNew ? "bg-magenta text-white font-bold" : "bg-surface-3 text-muted hover:bg-coral hover:text-ink"}`}
             onMouseEnter={() => setHovered(num)}
             onMouseLeave={() => setHovered(null)}
             aria-label={`Episode ${num}`}

@@ -28,7 +28,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={toggleTheme}
-      className="rounded-full p-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+      className="rounded-full p-2 transition-colors hover:bg-[var(--color-coral)]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-coral)]"
       aria-label="Toggle theme"
     >
       {isDark ? (
