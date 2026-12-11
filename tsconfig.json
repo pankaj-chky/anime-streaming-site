@@ -17,8 +17,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "allowJs": true,
-    "baseUrl": ".",
     "paths": {
+      "*": ["./*"],
       "@/*": [
         "./app/*"
       ]
