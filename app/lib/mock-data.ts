@@ -33,52 +33,7 @@ export interface MockNews {
   emoji: string;
 }
 
-export const MOCK_ANIME: MockAnime[] = [
-  {
-    id: "sample-1",
-    slug: "sample-rumble-episode",
-    titleEnglish: "Sample Rumble Episode",
-    titleRomaji: "Sample Rumble Episode",
-    titleNative: "サンプルランブルエピソード",
-    synopsis: "This is a sample episode demonstrating the Rumble.com video player integration. Replace this with your own content from Google Sheets.",
-    format: "series",
-    status: "released",
-    season: "ongoing",
-    seasonYear: 2026,
-    episodeCount: 1,
-    episodeDurationMins: 24,
-    ageRating: "PG-13",
-    sourceMaterial: "original",
-    audioLanguages: ["English", "Japanese"],
-    subtitleLanguages: ["English"],
-    genres: ["Sample", "Demo"],
-    studios: ["Anime Voyage"],
-    communityScore: 0,
-    libraryCount: 0,
-    gradient: "from-sand/10 to-transparent",
-    emoji: "🎬",
-    // Embedded sample episode data for Rumble player demo
-    __seasons: [
-      {
-        season_number: 1,
-        title: "Season 1",
-        episodes: [
-          {
-            id: "sample-ep-1",
-            episode_number: 1,
-            title: "Sample Rumble Video — v7h89l4",
-            duration: 24,
-            thumbnail_url: null,
-            video_url: "https://rumble.com/v7h89l4-sample-video.html",
-            embed_url: "https://rumble.com/v7h89l4-sample-video.html",
-            release_date: "2026-01-01",
-            status: "released",
-          },
-        ],
-      },
-    ],
-  },
-];
+export const MOCK_ANIME: MockAnime[] = [];
 
 export const MOCK_NEWS: MockNews[] = [
   {
