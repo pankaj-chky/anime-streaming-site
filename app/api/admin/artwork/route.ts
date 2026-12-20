@@ -58,7 +58,7 @@ export async function POST(req: Request) {
         metadata: { url: stored.url, width: stored.width, height: stored.height },
         ipAddress: getClientIp(req),
       });
-      return jsonOk({ stored }, 201);
+      return jsonOk({ stored }, { status: 201 });
     }
 
     const asset = await adminCreateArtworkAsset({
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
       ipAddress: getClientIp(req),
     });
 
-    return jsonOk({ asset }, 201);
+      return jsonOk({ asset }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }
@@ -101,12 +101,7 @@ export async function PATCH(req: Request) {
     if (!verifyMutationOrigin(req)) return jsonError("Invalid origin.", 403);
     const admin = await requireAdmin();
     const body = patchSchema.parse(await req.json());
-    const updated = await adminUpdateArtworkFocal(
-      body.assetId,
-      Math.round(body.focalX),
-      Math.round(body.focalY),
-      body.attribution
-    );
+    const updated = await adminUpdateArtworkFocal(body.assetId);
     if (!updated) return jsonError("Artwork asset not found.", 404);
     await writeAuditLog({
       actorUserId: admin.userId,

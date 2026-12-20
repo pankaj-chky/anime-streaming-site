@@ -9,7 +9,7 @@ export async function GET() {
   try {
     const session = await requireAuth();
     const payload = await exportUserData(session.userId);
-    const filename = `chaloanime-export-${session.handle}-${new Date()
+    const filename = `chaloanime-export-${session.email}-${new Date()
       .toISOString()
       .slice(0, 10)}.json`;
     return new NextResponse(JSON.stringify(payload, null, 2), {

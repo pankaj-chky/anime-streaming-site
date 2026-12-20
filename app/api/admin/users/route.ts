@@ -72,7 +72,7 @@ export async function PATCH(req: Request) {
       if (body.userId === admin.userId) {
         return jsonError("You cannot ban your own administrator account.", 400);
       }
-      await adminSetUserBanned(body.userId, body.isBanned, body.reason);
+      await adminSetUserBanned(body.userId, body.isBanned);
       await writeAuditLog({
         actorUserId: admin.userId,
         action: body.isBanned ? "USER_BANNED" : "USER_UNBANNED",
@@ -84,14 +84,7 @@ export async function PATCH(req: Request) {
       return jsonOk({ ok: true });
     }
 
-    await adminResolveReport({
-      reportKind: body.reportKind,
-      reportId: body.reportId,
-      status: body.status,
-      resolutionNote: body.resolutionNote,
-      resolvedByUserId: admin.userId,
-      unpublishSourceId: body.unpublishSourceId,
-    });
+    await adminResolveReport(body.reportId);
     await writeAuditLog({
       actorUserId: admin.userId,
       action:

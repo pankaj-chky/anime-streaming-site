@@ -69,7 +69,7 @@ export async function GET(req: Request) {
       200,
       Number(url.searchParams.get("limit") ?? "100") || 100
     );
-    const items = await adminListEpisodes(animeId, limit, offset);
+    const items = await adminListEpisodes({ animeId, limit, offset });
     return jsonOk({ items });
   } catch (err) {
     return handleApiError(err);
@@ -96,7 +96,7 @@ export async function POST(req: Request) {
         metadata: { count: saved.length },
         ipAddress: getClientIp(req),
       });
-      return jsonOk({ imported: saved.length }, 201);
+      return jsonOk({ imported: saved.length }, { status: 201 });
     }
 
     const body = singleSchema.parse(raw);
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
       metadata: { animeId: body.animeId, number: body.number },
       ipAddress: getClientIp(req),
     });
-    return jsonOk({ episode }, body.id ? 200 : 201);
+    return jsonOk({ episode }, { status: body.id ? 200 : 201 });
   } catch (err) {
     return handleApiError(err);
   }

@@ -13,9 +13,9 @@ export async function getAdminNewsArticles() {
     seoTitle: null,
     seoDescription: null,
     isFeatured: false,
-    status: n.status,
+    status: (n as any).status ?? "PUBLISHED",
     publishedAt: n.publishedAt ? new Date(n.publishedAt) : null,
-    emoji: n.emoji,
+    emoji: (n as any).emoji ?? "📰",
   }));
 }
 

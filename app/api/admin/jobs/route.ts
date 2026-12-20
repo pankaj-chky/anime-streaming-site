@@ -17,7 +17,7 @@ const schema = z.object({
 export async function GET() {
   try {
     await requireAdmin();
-    return jsonOk({ mailbox: getDevMailboxMessages(25) });
+    return jsonOk({ mailbox: getDevMailboxMessages() });
   } catch (err) {
     return handleApiError(err);
   }
@@ -33,8 +33,8 @@ export async function POST(req: Request) {
       actorUserId: admin.userId,
       action: "JOB_RUN_MANUAL",
       targetType: "JOB",
-      targetId: run.id,
-      metadata: { jobName: body.jobName, status: run.status },
+      targetId: body.jobName,
+      metadata: { jobName: body.jobName, status: run.summary },
       ipAddress: getClientIp(req),
     });
     return jsonOk({ run });

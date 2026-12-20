@@ -168,8 +168,8 @@ export async function getAdminDashboardOverview() {
     operations: {
       openReports: 0,
       pendingRequests: 12,
-      newsPublished: MOCK_NEWS.filter((n) => n.status === "PUBLISHED").length,
-      newsDrafts: MOCK_NEWS.filter((n) => n.status === "DRAFT").length,
+      newsPublished: MOCK_NEWS.filter((n) => (n as any).status === "PUBLISHED").length,
+      newsDrafts: MOCK_NEWS.filter((n) => (n as any).status === "DRAFT").length,
       newsScheduled: 0,
       failedJobs: 0,
       totalUsers: 48210,

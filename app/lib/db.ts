@@ -651,6 +651,7 @@ export async function getAdminStats() {
     totalSources,
     published,
     unpublished,
+    totalContent: content.length,
     recentlyAdded,
   };
 }

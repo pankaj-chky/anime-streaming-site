@@ -8,6 +8,8 @@ function toCardData(content: any) {
     id: content.id || content.slug || "",
     slug: content.slug || "",
     title: content.title || content.name || "Untitled",
+    titleEnglish: content.titleEnglish || content.title || "",
+    titleRomaji: content.titleRomaji || content.title || "",
     posterUrl: content.posterUrl || content.poster_url || "",
     bannerUrl: content.bannerUrl || content.banner_url || "",
     type: content.type || "Series",
@@ -16,6 +18,9 @@ function toCardData(content: any) {
     synopsis: content.synopsis || content.description || "",
     totalEpisodes: content.totalEpisodes || content.episode_count || 0,
     watchedEpisodes: content.watchedEpisodes || 0,
+    seasonYear: content.seasonYear || 0,
+    communityScore: content.communityScore || 0,
+    status: content.status || "RELEASED",
   };
 }
 

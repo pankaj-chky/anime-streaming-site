@@ -53,7 +53,7 @@ export function AnimeDetailClient({
 }: {
   detail: SerializedAnimeDetail;
   initialEpisodes: { items: Episode[]; total: number };
-  similar: { id: string; slug: string; titleEnglish: string; titleRomaji: string; communityScore: number; seasonYear: number; gradient?: string; emoji?: string }[];
+  similar: { id: string; slug: string; titleEnglish: string; titleRomaji: string; communityScore: number; seasonYear: number; posterUrl?: string; status?: string; gradient?: string; emoji?: string }[];
   isAuthenticated: boolean;
   initialTab: string;
 }) {
@@ -235,7 +235,7 @@ export function AnimeDetailClient({
             <h2 className="text-xl font-extrabold">You might also like</h2>
             <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {similar.map((a) => (
-                <AnimeCard key={a.id} anime={a} />
+                <AnimeCard key={a.id} anime={{ ...a, posterUrl: a.posterUrl || "", status: a.status || "Unknown" }} />
               ))}
             </div>
           </section>

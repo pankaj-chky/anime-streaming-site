@@ -91,7 +91,7 @@ export async function POST(req: Request) {
         targetId: created.id,
         ipAddress: getClientIp(req),
       });
-      return jsonOk({ collection: created }, 201);
+      return jsonOk({ collection: created }, { status: 201 });
     }
 
     if (body.action === "ADD_COLLECTION_ITEM") {
@@ -104,10 +104,10 @@ export async function POST(req: Request) {
         metadata: { animeId: body.animeId },
         ipAddress: getClientIp(req),
       });
-      return jsonOk({ item }, 201);
+      return jsonOk({ item }, { status: 201 });
     }
 
-    await adminRemoveCollectionItem(body.collectionId, body.animeId);
+    await adminRemoveCollectionItem({ collectionId: body.collectionId, animeId: body.animeId });
     await writeAuditLog({
       actorUserId: admin.userId,
       action: "COLLECTION_ITEM_REMOVED",

@@ -36,7 +36,7 @@ export async function GET(req: Request) {
       | "SCHEDULED"
       | "PUBLISHED";
     const q = url.searchParams.get("q") ?? undefined;
-    const items = await getAdminNewsArticles({ status, q });
+    const items = await getAdminNewsArticles();
     return jsonOk({ items });
   } catch (err) {
     return handleApiError(err);
@@ -48,17 +48,17 @@ export async function POST(req: Request) {
     if (!verifyMutationOrigin(req)) return jsonError("Invalid origin.", 403);
     const admin = await requireAdmin();
     const body = schema.parse(await req.json());
-    const article = await upsertNewsArticle(admin.userId, admin.displayName, body);
+    const article = await upsertNewsArticle({ ...body, publishedBy: admin.email });
     if (!article) return jsonError("Article not found.", 404);
     await writeAuditLog({
       actorUserId: admin.userId,
       action: body.id ? "NEWS_UPDATED" : "NEWS_CREATED",
       targetType: "NEWS",
       targetId: article.id,
-      metadata: { slug: article.slug, status: article.status },
+      metadata: { slug: body.slug ?? "", status: body.status ?? "" },
       ipAddress: getClientIp(req),
     });
-    return jsonOk({ article }, body.id ? 200 : 201);
+    return jsonOk({ article }, { status: body.id ? 200 : 201 });
   } catch (err) {
     return handleApiError(err);
   }
@@ -78,7 +78,7 @@ export async function DELETE(req: Request) {
       action: "NEWS_DELETED",
       targetType: "NEWS",
       targetId: id,
-      metadata: { slug: deleted.slug },
+      metadata: { slug: "" },
       ipAddress: getClientIp(req),
     });
     return jsonOk({ deleted: true });

@@ -48,7 +48,8 @@ export async function PATCH(req: Request) {
     if (!verifyMutationOrigin(req)) return jsonError("Invalid origin.", 403);
     const staff = await requireStaff();
     const body = patchSchema.parse(await req.json());
-    const updated = await adminUpdateAnimeRequest(body.id, {
+    const updated = await adminUpdateAnimeRequest({
+      id: body.id,
       status: body.status,
       publicReason: body.publicReason,
       adminNote: body.adminNote,
@@ -59,8 +60,8 @@ export async function PATCH(req: Request) {
       actorUserId: staff.userId,
       action: "REQUEST_UPDATED",
       targetType: "ANIME_REQUEST",
-      targetId: updated.id,
-      metadata: { status: updated.status, linkedAnimeId: updated.linkedAnimeId },
+      targetId: body.id,
+      metadata: { status: body.status, linkedAnimeId: body.linkedAnimeId },
       ipAddress: getClientIp(req),
     });
     return jsonOk({ request: updated });
@@ -74,13 +75,16 @@ export async function POST(req: Request) {
     if (!verifyMutationOrigin(req)) return jsonError("Invalid origin.", 403);
     const staff = await requireStaff();
     const body = mergeSchema.parse(await req.json());
-    const target = await adminMergeAnimeRequests(body.sourceId, body.targetId);
+    const target = await adminMergeAnimeRequests({
+      sourceId: body.sourceId,
+      targetId: body.targetId,
+    });
     await writeAuditLog({
       actorUserId: staff.userId,
       action: "REQUEST_MERGED",
       targetType: "ANIME_REQUEST",
-      targetId: target.id,
-      metadata: { mergedSourceId: body.sourceId, newVoteCount: target.voteCount },
+      targetId: body.targetId,
+      metadata: { mergedSourceId: body.sourceId, newVoteCount: 0 },
       ipAddress: getClientIp(req),
     });
     return jsonOk({ target });

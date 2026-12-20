@@ -82,12 +82,12 @@ export async function POST(req: Request) {
         targetType: "RIGHTS",
         targetId: created.id,
         metadata: {
-          licenseRef: created.licenseRef,
-          territoryMode: created.territoryMode,
+          licenseRef: body.licenseRef,
+          territoryMode: body.territoryMode,
         },
         ipAddress: getClientIp(req),
       });
-      return jsonOk({ rights: created }, 201);
+      return jsonOk({ rights: created }, { status: 201 });
     }
 
     const body = sourceSchema.parse(raw);
@@ -100,13 +100,13 @@ export async function POST(req: Request) {
       action: "VIDEO_SOURCE_CREATED",
       targetType: "VIDEO_SOURCE",
       targetId: created.id,
-      metadata: {
-        adapterType: created.adapterType,
-        isPublished: created.isPublished,
-      },
+        metadata: {
+          adapterType: body.adapterType,
+          isPublished: body.isPublished ?? true,
+        },
       ipAddress: getClientIp(req),
     });
-    return jsonOk({ source: created }, 201);
+      return jsonOk({ source: created }, { status: 201 });
   } catch (err) {
     return handleApiError(err);
   }
@@ -122,8 +122,7 @@ export async function PATCH(req: Request) {
       try {
         const source = await adminToggleSourcePublished(
           body.sourceId,
-          body.isPublished,
-          body.rightsRecordId
+          body.isPublished
         );
         await writeAuditLog({
           actorUserId: admin.userId,

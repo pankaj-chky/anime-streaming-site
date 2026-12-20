@@ -69,7 +69,7 @@ export async function POST(req: Request) {
       metadata: { slug: saved.slug, titleRomaji: saved.titleRomaji },
       ipAddress: getClientIp(req),
     });
-    return jsonOk({ anime: saved }, body.id ? 200 : 201);
+    return jsonOk({ anime: saved }, { status: body.id ? 200 : 201 });
   } catch (err) {
     return handleApiError(err);
   }
