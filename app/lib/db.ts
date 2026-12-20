@@ -7,6 +7,7 @@ import {
   fetchAnimeCSV,
   fetchEpisodesCSV,
 } from "@/lib/google-sheets";
+import { MOCK_ANIME } from "@/lib/mock-data";
 import type {
   ContentRow,
   ContentInsert,
@@ -81,6 +82,77 @@ function animeRowToContent(row: any, episodeCount: number): any {
   };
 }
 
+// Convert a MockAnime object into the content shape used by pages.
+function mockToContent(mock: any): any {
+  const seasons = mock.seasons || mock.__seasons || [];
+
+  // Build seasons from the mock's seasons array if present
+  let normalizedSeasons = seasons;
+  if (seasons.length > 0 && seasons[0].episodes && seasons[0].episodes[0]?.episode_id) {
+    // Already in {season_number, episodes} shape
+  } else if (seasons.length > 0 && seasons[0].season_number === undefined) {
+    // Raw {season: N, episodes: [...]} shape
+    const map = new Map<number, any[]>();
+    for (const ep of seasons) {
+      const sn = ep.season ?? ep.season_number ?? 1;
+      if (!map.has(sn)) map.set(sn, []);
+      map.get(sn)!.push(ep);
+    }
+    normalizedSeasons = Array.from(map.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([sn, eps]) => ({
+        season_number: sn,
+        title: `Season ${sn}`,
+        episodes: eps.map((ep: any) => ({
+          id: ep.episode_id || `${mock.slug}-s${sn}e${ep.episode_no}`,
+          episode_number: ep.episode_no ?? ep.episode_number ?? 0,
+          title: ep.episode_title || ep.title || `Episode ${ep.episode_no}`,
+          duration: ep.duration || null,
+          thumbnail_url: ep.thumbnail_url || ep.thumbnailUrl || null,
+          thumbnailUrl: ep.thumbnail_url || ep.thumbnailUrl || null,
+          video_url: ep.video_url || ep.embed_url || null,
+          embed_url: ep.video_url || ep.embed_url || null,
+          release_date: ep.release_date || null,
+          status: "released",
+        })),
+      }));
+  }
+
+  const poster = mock.poster_url || mock.posterUrl || mock.emoji || "";
+  const banner = mock.banner_url || mock.bannerUrl || mock.emoji || "";
+
+  return {
+    id: mock.anime_id || mock.id,
+    slug: mock.slug,
+    title: mock.title_english || mock.titleEnglish,
+    title_english: mock.title_english || mock.titleEnglish,
+    title_romaji: mock.title_romaji || mock.titleRomaji,
+    title_native: mock.title_native || mock.titleNative,
+    description: mock.synopsis || mock.description || "",
+    synopsis: mock.synopsis || mock.description || "",
+    content_type: mock.format || mock.type || "TV",
+    type: mock.format || mock.type || "TV",
+    status: mock.status || "ongoing",
+    poster_url: poster,
+    posterUrl: poster,
+    banner_url: banner,
+    bannerUrl: banner,
+    release_year: mock.season_year ?? mock.seasonYear ?? null,
+    releaseYear: mock.season_year ?? mock.seasonYear ?? null,
+    season_year: mock.season_year ?? mock.seasonYear ?? null,
+    seasonYear: mock.season_year ?? mock.seasonYear ?? null,
+    community_score: mock.community_score ?? mock.communityScore ?? 0,
+    communityScore: mock.community_score ?? mock.communityScore ?? 0,
+    tags: mock.genres || mock.genres || [],
+    genres: mock.genres || [],
+    episodeCount: mock.episode_count ?? mock.episodeCount ?? 0,
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+    // Embed seasons directly for mock data
+    seasons: normalizedSeasons,
+  };
+}
+
 // Convert Episode CSV rows into season-grouped episode data.
 function episodesToSeasons(animeId: string, episodes: any[]) {
   const matching = episodes.filter((ep) => ep["Anime ID"] === animeId);
@@ -132,9 +204,11 @@ export async function getPublishedContent() {
       fetchEpisodesCSV(),
     ]);
 
-    if (animeRows.length === 0) return [];
+    if (animeRows.length === 0) {
+      // Fall back to mock data when CSV is not configured yet
+      return MOCK_ANIME.map((mock) => mockToContent(mock));
+    }
 
-    // Count episodes per anime ID
     const episodeCounts: Record<string, number> = {};
     for (const ep of episodeRows) {
       const aid = ep["Anime ID"];
@@ -147,7 +221,7 @@ export async function getPublishedContent() {
       animeRowToContent(row, episodeCounts[row["Anime ID"]] || 0)
     );
   } catch {
-    return [];
+    return MOCK_ANIME.map((mock) => mockToContent(mock));
   }
 }
 
@@ -167,8 +241,16 @@ export async function getContentBySlug(slug: string) {
       };
     }
 
+    // CSV empty or not found — fall back to mock data
+    if (animeRows.length === 0) {
+      const mock = MOCK_ANIME.find((m) => m.slug === slug);
+      if (mock) return mockToContent(mock);
+    }
+
     return null;
   } catch {
+    const mock = MOCK_ANIME.find((m) => m.slug === slug);
+    if (mock) return mockToContent(mock);
     return null;
   }
 }

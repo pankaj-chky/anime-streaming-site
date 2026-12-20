@@ -20,6 +20,7 @@ export default async function AnimeDetailPage({
   if (!anime) return notFound();
 
   const seasons = anime.seasons || [];
+  const poster = anime.posterUrl || anime.poster_url || "";
 
   return (
     <div className="min-h-screen text-sand bg-charcoal">
@@ -43,15 +44,28 @@ export default async function AnimeDetailPage({
           <div className="lg:col-span-7 space-y-4">
             <div className="relative">
               <div className="poster-frame h-[500px] overflow-hidden mb-3">
-                <img src={anime.posterUrl || anime.poster_url} alt={anime.title} className="w-full h-full object-cover" />
+                <img src={poster} alt={anime.title} className="w-full h-full object-cover" />
               </div>
               <span className="inline-block border border-sand px-2 py-[1px] uppercase text-[10px] font-bold tracking-tighter text-sand-muted mb-1">{anime.releaseYear}</span>
               <h1 className="text-[3rem] font-extrabold leading-tight tracking-tighter uppercase letter-spacing-tight text-sand">{anime.title}</h1>
               <p className="text-sand-muted text-sm leading-relaxed mb-4">{anime.description}</p>
-              <Link href={`/watch/${anime.slug}`} className="inline-flex items-center border border-sand px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal transition-colors">
-                <Play className="h-4 w-4 fill-current mr-1.5" aria-hidden="true" />
-                Watch episodes
-              </Link>
+              {seasons.length > 0 && seasons[0].episodes.length > 0 ? (
+                <Link
+                  href={`/watch/${anime.slug}/${seasons[0].episodes[0].id}`}
+                  className="inline-flex items-center border border-sand px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal transition-colors"
+                >
+                  <Play className="h-4 w-4 fill-current mr-1.5" aria-hidden="true" />
+                  Watch episodes
+                </Link>
+              ) : (
+                <Link
+                  href="/browse"
+                  className="inline-flex items-center border border-sand px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal transition-colors"
+                >
+                  <Play className="h-4 w-4 fill-current mr-1.5" aria-hidden="true" />
+                  Watch episodes
+                </Link>
+              )}
             </div>
 
             {seasons.length > 0 && (
@@ -63,9 +77,9 @@ export default async function AnimeDetailPage({
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                       {season.episodes.map((ep: any) => (
                         <article key={ep.id} className="border border-sand bg-surface-charcoal p-3 hover:bg-surface-charcoal/80 transition-colors">
-                          {ep.thumbnail_url && (
-                            <img src={ep.thumbnail_url} alt={ep.title} className="w-full h-24 object-cover mb-2" />
-                          )}
+                          {ep.thumbnail_url || poster ? (
+                            <img src={ep.thumbnail_url || poster} alt={ep.title} className="w-full h-24 object-cover mb-2" />
+                          ) : null}
                           <h4 className="font-bold text-sand text-xs leading-tight mb-1 line-clamp-2">{ep.title}</h4>
                           <div className="flex items-center justify-between text-[10px] text-sand-muted">
                             <span>Ep {ep.episode_number}</span>
@@ -73,7 +87,7 @@ export default async function AnimeDetailPage({
                           </div>
                           {ep.video_url && (
                             <Link
-                              href={`/watch/${anime.slug}`}
+                              href={`/watch/${anime.slug}/${ep.id}`}
                               className="w-full mt-2 block border border-sand px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal transition-colors text-center"
                             >
                               Watch

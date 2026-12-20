@@ -66,3 +66,24 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Streaming Integration
+
+Two players are supported, auto-detected from the episode `video_url`:
+
+- **Rumble** (`rumble.com/v{id}`): uses `RumblePlayer` → iframe `https://rumble.com/embed/{videoId}/?pub=4r565c`
+- **HelloAnime/Blakite** (`blakiteapi.xyz` embed URL): uses `HelloAnimePlayer` → iframe `https://blakiteapi.xyz/embed/{animeId}/{season}-{episode}`
+
+Detection logic in `app/lib/helloanime.ts` (`extractHelloAnimeStream`) builds the embed URL from query params (`type=Series&id=320909&s=1&ep=1`) or direct Blakite embed URLs. Detection in `app/lib/rumble.ts` (`extractRumbleVideoId`) extracts the Rumble ID from Rumble URLs. `app/watch/[slug]/[episodeId]/page.tsx` checks `sourceLabel` (`"HelloAnime"` | `"Rumble"` | `null`) to render the matching player. Rumble player is kept intact — both players coexist.
+
+## helloanime.in Scraped Data
+
+All content scraped from `https://blakiteapi.xyz/api/getAllAnime.php` (281 series, 95 movies, 53 dramas, 7,708 episodes) is converted to `MockAnime` format in `app/lib/mock-data.ts`. Each episode's `video_url` points to a direct Blakite embed URL (`https://blakiteapi.xyz/embed/{animeId}/{season}-{episode}`).
+
+Routes:
+- `/` — Home page with all anime cards
+- `/anime/[slug]` — Anime detail page with seasons, episodes, and per-episode Watch links
+- `/watch/[slug]` — Redirects to first episode with a video URL
+- `/watch/[slug]/[episodeId]` — Individual episode watch page with embedded Blakite/Rumble player
+- `/browse` — Browse/discovery page
+

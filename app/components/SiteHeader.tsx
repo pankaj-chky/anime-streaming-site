@@ -51,6 +51,12 @@ export function SiteHeader({ sticky = false }: { sticky?: boolean }) {
           <button className="text-[var(--bg-charcoal)] hover:text-[var(--accent-matte-pop)] transition-colors" aria-label="Search">
             <Search size={18} strokeWidth={2} />
           </button>
+          <Link
+            href="/login"
+            className="px-3 py-1.5 bg-[var(--bg-charcoal)] text-[var(--text-sand)] text-xs font-bold uppercase rounded border border-[var(--border-sand)] hover:bg-charcoal hover:text-[var(--accent-matte-pop)] transition-colors whitespace-nowrap"
+          >
+            SIGN IN
+          </Link>
         </div>
       </div>
 

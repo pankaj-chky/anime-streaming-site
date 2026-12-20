@@ -1,44 +1,34 @@
 import React from "react";
 import Link from "next/link";
 import { getContentBySlug } from "@/lib/db";
-import RumblePlayer from "@/components/RumblePlayer";
-import { extractRumbleVideoId } from "@/lib/rumble";
+import HelloAnimePlayer from "@/components/HelloAnimePlayer";
+import { extractHelloAnimeStream } from "@/lib/helloanime";
+import { notFound } from "next/navigation";
 
-export default async function WatchPage({
+export default async function WatchEpisodePage({
   params,
 }: {
-  params: Promise<{ contentId: string }>;
+  params: Promise<{ slug: string; episodeId: string }>;
 }) {
-  const { contentId } = await params;
-  const anime = (await getContentBySlug(contentId)) as any;
+  const { slug, episodeId } = await params;
+  const anime = (await getContentBySlug(slug)) as any;
 
-  if (!anime) {
-    return (
-      <main className="max-w-7xl mx-auto p-4 sm:p-6 text-sand bg-charcoal min-h-screen flex flex-col items-center justify-center h-screen">
-        <h1 className="text-3xl font-bold text-sand">Anime not found</h1>
-        <Link
-          href="/browse"
-          className="mt-4 inline-flex items-center border border-sand px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal transition-colors"
-        >
-          ← Back to browse
-        </Link>
-      </main>
-    );
-  }
+  if (!anime) return notFound();
 
-  // Find the first episode with a video URL across all seasons
-  let videoUrl: string | null = null;
-  let episodeTitle: string | null = null;
+  // Find the specific episode across all seasons
+  let targetEpisode: any = null;
   for (const season of anime.seasons || []) {
-    const ep = (season.episodes || []).find((e: any) => e.video_url);
+    const ep = (season.episodes || []).find((e: any) => e.id === episodeId);
     if (ep) {
-      videoUrl = ep.video_url;
-      episodeTitle = ep.title;
+      targetEpisode = ep;
       break;
     }
   }
 
-  const videoId = extractRumbleVideoId(videoUrl);
+  if (!targetEpisode) return notFound();
+
+  const videoUrl = targetEpisode.video_url || null;
+  const helloStream = extractHelloAnimeStream(videoUrl);
 
   return (
     <main className="min-h-screen text-sand bg-charcoal">
@@ -63,8 +53,8 @@ export default async function WatchPage({
           {/* Video Player Column */}
           <div className="lg:col-span-8 space-y-4">
             <div className="relative aspect-video bg-black rounded-xl overflow-hidden">
-              {videoId ? (
-                <RumblePlayer videoId={videoId} containerId="rumble-player-container" />
+              {helloStream ? (
+                <HelloAnimePlayer embedUrl={helloStream.embedUrl} />
               ) : (
                 <div className="flex h-full items-center justify-center">
                   <p className="text-sand-muted">No video available for this episode.</p>
@@ -73,11 +63,14 @@ export default async function WatchPage({
             </div>
 
             <h1 className="text-2xl font-bold text-sand">{anime.title}</h1>
-            {episodeTitle && (
-              <p className="text-sand-muted text-sm">{episodeTitle}</p>
+            <p className="text-sand-muted text-sm">
+              Season {targetEpisode.season} &bull; Episode {targetEpisode.episode_number}
+            </p>
+            {targetEpisode.title && (
+              <p className="text-sand text-lg font-semibold">{targetEpisode.title}</p>
             )}
             <p className="text-sand-muted text-sm leading-relaxed mt-2">
-              {anime.description || anime.synopsis || ""}
+              {targetEpisode.description || anime.description || anime.synopsis || ""}
             </p>
           </div>
 
@@ -95,36 +88,36 @@ export default async function WatchPage({
                   {anime.status}
                 </p>
                 <p>
-                  <span className="font-bold text-sand mr-2">Release Year:</span>{" "}
-                  {anime.releaseYear}
+                  <span className="font-bold text-sand mr-2">Episodes:</span>{" "}
+                  {anime.episode_count || anime.totalEpisodes || 0}
+                </p>
+                <p>
+                  <span className="font-bold text-sand mr-2">Rating:</span>{" "}
+                  {anime.rating || "N/A"}
                 </p>
               </div>
             </div>
 
-            {(anime.seasons || []).length > 0 && (
-              <div className="border border-sand bg-surface-charcoal p-4">
-                <h3 className="font-bold text-sand mb-3">Episodes</h3>
-                <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
-                  {(anime.seasons || []).map((season: any) => (
-                    <div key={season.season_number} className="space-y-1">
-                      <h4 className="font-bold text-sand-muted text-xs uppercase tracking-wider mb-1">
-                        Season {season.season_number}
-                      </h4>
-                      {(season.episodes || []).map((ep: any) => (
-                        <a
-                          key={ep.id}
-                          href={`/watch/${anime.slug}`}
-                          className="flex items-center justify-between border border-sand px-3 py-2 text-xs font-bold uppercase tracking-wider text-sand hover:bg-surface-charcoal/80 transition-colors"
-                        >
-                          <span>{`Ep ${ep.episode_number}`}</span>
-                          <span>{ep.duration ? `${ep.duration} min` : ""}</span>
-                        </a>
-                      ))}
-                    </div>
+            <div className="border border-sand bg-surface-charcoal p-4">
+              <h3 className="font-bold text-sand mb-3">Episodes</h3>
+              <div className="space-y-2">
+                {anime.seasons
+                  ?.flatMap((s: any) => s.episodes || [])
+                  .map((ep: any) => (
+                    <Link
+                      key={ep.id}
+                      href={`/watch/${anime.slug}/${ep.id}`}
+                      className={`block border border-sand px-3 py-2 text-sm ${
+                        ep.id === episodeId
+                          ? "bg-surface-charcoal text-sand font-semibold"
+                          : "text-sand-muted hover:bg-surface-charcoal transition-colors"
+                      }`}
+                    >
+                      Ep {ep.episode_number}{ep.title ? ` — ${ep.title}` : ""}
+                    </Link>
                   ))}
-                </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>

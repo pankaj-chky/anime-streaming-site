@@ -59,7 +59,7 @@ export function CookieConsent() {
           </div>
         </div>
       ) : (
-        <div className="fixed bottom-0 left-0 right-0 bg-[var(--color-ink)]/95 backdrop-blur-xl border-t border-border px-4 py-3 text-center text-xs text-muted z-50">
+        <div className="fixed bottom-16 left-0 right-0 bg-[var(--color-ink)]/95 backdrop-blur-xl border-t border-border px-4 py-3 text-center text-xs text-muted z-[60]">
           <p className="max-w-2xl mx-auto mb-3">
             We use cookies to enhance your browsing experience, serve personalized content, and analyze traffic. By clicking "Accept", you consent to our use of cookies.
           </p>
