@@ -620,6 +620,50 @@ export async function addCollectionItem(item: CollectionItemInsert) {
 // ─── Admin Stats ────────────────────────────────────────────────────────────
 
 export async function getAdminStats() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+  if (!supabaseUrl || !serviceRoleKey) {
+    // Fall back to mock data when Supabase is not configured
+    const { MOCK_ANIME, MOCK_NEWS } = await import("@/lib/mock-data");
+    const content = MOCK_ANIME as any[];
+    const published = content.filter((c) => c.status === "published").length;
+    const unpublished = content.filter((c) => c.status !== "published").length;
+    const totalEpisodes = content.reduce(
+      (acc, c) => acc + (c.totalEpisodes ?? c.episode_count ?? 0),
+      0
+    );
+    const totalSeasons = content.reduce(
+      (acc, c) => acc + (c.seasons?.length ?? 1),
+      0
+    );
+    const totalSources = content.reduce(
+      (acc, c) => acc + (c.sources?.length ?? 1),
+      0
+    );
+    const recentlyAdded = content
+      .sort(
+        (a, b) =>
+          new Date(b.createdAt ?? b.created_at ?? 0).getTime() -
+          new Date(a.createdAt ?? a.created_at ?? 0).getTime()
+      )
+      .slice(0, 5)
+      .map((c) => ({ ...c, id: c.id || c.slug || "" }));
+
+    return {
+      totalSeries: content.filter((c) => c.content_type === "series").length,
+      totalMovies: content.filter((c) => c.content_type === "movie").length,
+      totalSpecials: content.filter((c) => c.content_type === "special").length,
+      totalSeasons,
+      totalEpisodes,
+      totalSources,
+      published,
+      unpublished,
+      totalContent: content.length,
+      recentlyAdded,
+    };
+  }
+
   const supabase = await createServiceClient();
 
   const [contentResult, seasonsResult, episodesResult, sourcesResult] = await Promise.all([
